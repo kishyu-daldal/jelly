@@ -1,0 +1,146 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>젤리 길드 아지트</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6ff;color:#282545;font:15px/1.5 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.035em;padding-bottom:115px}button,a,input{font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none}button,summary,a{cursor:pointer}button{border:0;background:none;padding:0}header,main,nav{width:min(680px,92%);margin:auto}header,.row,summary,a.chat,nav,.line{display:flex;align-items:center;gap:12px}header{height:78px}header b{font-size:21px;letter-spacing:-1px}small,time{display:block;color:#736f90;font-size:13px}.end{margin-left:auto}svg{width:23px;height:23px;flex:none;vertical-align:middle}.gear,.box,details{background:white;border:1px solid #e7e5f5;border-radius:19px;box-shadow:0 4px 12px #50489406}.gear{height:40px;width:40px;border-radius:14px;color:#726c91}.hero{position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(118deg,#e4deff,#d6d6ff 53%,#c2e4ff);padding:24px 26px;color:#302663;isolation:isolate}.hero>svg{position:absolute;right:0;bottom:0;width:auto;height:100%;z-index:-1}.hero button{color:#5c43b7;font-size:13px;font-weight:bold;display:flex;align-items:center;gap:5px}.hero button svg{width:16px}h1{font-size:24px;margin:9px 0 4px;letter-spacing:-.055em}.hero p{margin:0 0 18px;font-size:14px}.hero .read{color:white;background:#674edd;padding:9px 15px;border-radius:12px}.chat{margin-top:13px;padding:14px 18px}.chat strong{font-size:16px}.bubble{background:#ffdf41;border-radius:14px;display:grid;place-items:center;width:42px;height:42px;color:#382522}.join{background:#f2efff;color:#6045c4;border-radius:12px;padding:8px 13px;font-size:13px;font-weight:bold}h2{font-size:20px;margin:0}section{margin:26px 0 13px}em{font-style:normal;color:#7254dc}.filters{display:flex;gap:5px}.filters button,.tag{font-size:13px;padding:6px 13px;border-radius:20px;background:#eaeaf7;color:#625e7c}.filters .on{background:#674edd;color:white}details{margin-bottom:10px}summary{list-style:none;padding:16px 19px;font-size:16px;font-weight:700}summary::-webkit-details-marker{display:none}summary>svg:last-child{margin-left:auto;color:#938bac;width:18px}details[open] summary>svg:last-child{transform:rotate(90deg)}.tag{display:inline-block;font-weight:600;font-size:11px;padding:2px 8px;vertical-align:2px;background:#eee9ff;color:#654cc8}.avatar{width:50px;height:50px;border-radius:17px;display:grid;place-items:center;background:#f3efff}.avatar svg,header button svg.logo{width:44px;height:44px}.info{font-size:13px;color:#746e91;margin-top:4px;font-weight:500}.extra{padding:16px 20px;border-top:1px solid #efedf8;line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}.extra a,dialog a{color:#5a41ca;text-decoration:underline}.dock{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e6e5f4;box-shadow:0 -6px 22px #453e7a07;padding:9px 0 calc(9px + env(safe-area-inset-bottom))}nav{gap:0;width:min(720px,100%)}nav a{flex:1;text-align:center;font-size:13px;font-weight:600;color:#79758e;padding:8px 0;border-radius:15px}nav svg{display:block;margin:0 auto 5px}nav .on{background:#f0edff;color:#6541db}button:hover,a:hover,summary:hover{filter:brightness(.95);color:#6541db}.empty{text-align:center;padding:65px 16px}.empty>svg{width:82px;height:82px}.empty p{color:#706789}.empty a,dialog button{display:inline-block;color:white;background:#644bd6;border-radius:12px;padding:10px 20px}dialog{width:min(440px,90%);color:inherit;border:0;border-radius:22px;padding:24px;line-height:1.8}dialog::backdrop{background:#21194a66}dialog button{display:block;margin:20px auto 0}time{font-weight:400}table{width:100%;font-size:13px;text-align:left;border-collapse:collapse}td,th{padding:7px 4px;border-bottom:1px solid #eee}th{color:#634bc0}.hint{font-size:12px;color:#746c90;margin-top:4px}.line{justify-content:space-between}
+@media(max-width:590px){header{height:70px}header b{font-size:18px}.hero{padding:18px 16px}.hero>svg{height:auto;width:50%}h1{font-size:19px}.hero p{font-size:12px;max-width:54%}.hero .read{padding:7px 11px}.filters button{padding:5px 10px;font-size:12px}summary{padding:13px 12px;gap:9px;font-size:15px}.avatar{width:41px;height:41px}.avatar svg{width:37px}.chat{padding:12px;gap:9px!important}.join{padding:7px 10px}small,.info{font-size:12px}nav a{font-size:11px}nav svg{width:21px}h2{font-size:18px}.extra{padding:14px;font-size:14px}.hero>svg{right:-3%}}
+@media(max-width:380px){nav a{font-size:10px}.chat small{font-size:11px}.info{font-size:11px}.hero>svg{width:46%}.filters button{padding:5px 7px}}
+
+nav a{font-size:clamp(11px,3vw,14px);white-space:nowrap}
+.member{display:flex;align-items:center;padding:15px 19px;gap:12px;margin:9px 0;border-radius:16px}
+.member strong{font-size:16px}.level{font-weight:700;color:#6756ad;font-size:14px;min-width:44px}
+.member .tag{font-size:12px}.rank0{background:#fff1c9;color:#865009}.rank2{background:#efeff8;color:#676281}
+.lock{text-align:center;padding:28px 15px}.lock svg{width:44px;height:44px;color:#7558dc;margin-bottom:10px}
+form{max-width:350px;margin:14px auto}input,form button{border:1px solid #dad5ed;border-radius:12px;padding:12px;width:100%;margin:5px 0}
+form button{background:#644bd6;color:white;font-weight:bold}form button:hover{color:white}form button:disabled{opacity:.6}
+output{display:block;color:#a2375a;font-size:14px}dialog form button{margin:6px 0}.gear{display:grid;place-items:center}
+@media(max-width:360px){nav a{font-size:10px}}
+@media(max-width:420px){.chat strong{font-size:14px}.chat small{font-size:11px}.chat .bubble{width:35px;height:35px;flex:none}.chat .join{white-space:nowrap;padding:7px 8px;font-size:12px}.chat div{word-break:keep-all}}@media(max-width:560px){nav{display:grid;grid-template-columns:1fr .84fr .84fr 1.45fr 1.08fr 1.06fr}nav a{font-size:clamp(10px,2.85vw,12px)}}body{background:#24205d;color:#35234e;min-height:100vh}
+body:before,body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
+body:before{background:linear-gradient(#130f55aa,#412383a8),url(./lake.webp) center 46%/cover;filter:blur(46px);transform:scale(1.18)}
+body:after{z-index:-1;background:radial-gradient(ellipse at 12% 80%,#9a9fff59,transparent 42%),radial-gradient(ellipse at 86% 24%,#f295e946,transparent 37%),radial-gradient(1px 1px at 18px 33px,#fff,transparent) 0 0/99px 113px,radial-gradient(1.5px 1.5px at 66px 61px,#ffdaffcc,transparent) 0 0/183px 147px,radial-gradient(1px 1px at 9px 9px,#d2ebff,transparent) 0 0/60px 79px}
+header,main:has(.home){width:min(1110px,92%)}header{height:86px;color:white}header small,.home section small{color:#f0e6ff}header b{font-size:22px}header button:first-child,.mascot{background:url(./lake.webp) 16% 62%/340% auto;width:47px;height:47px;border:2px solid #f7e4ff;border-radius:50%;box-shadow:0 0 17px #d689ff99}
+.gear{background:#ffffff21;color:white;border:1px solid #ffffff63}
+.home{display:grid;grid-template-columns:1.08fr 1fr;gap:28px;align-items:start}
+.cover{position:relative;display:block;width:100%;aspect-ratio:1/1.015;overflow:hidden;border:1px solid #ffe9ffbd;border-radius:29px;background:#393482;box-shadow:0 15px 35px #130e542e,0 0 35px #cfbcff3b}
+.cover img{width:100%;height:auto;display:block;position:absolute;top:0;left:0}
+.cover span{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:11px;height:16%;background:linear-gradient(120deg,#f7daffeF,#e4deffed,#ffe2faef);font-size:18px;color:#582470;font-weight:bold;border-top:1px solid white;backdrop-filter:blur(14px)}
+.cover span:before{content:'✦';color:#cd4195}.cover svg{width:18px}
+.box,details,dialog,.hero{background:linear-gradient(115deg,#fff7fffa,#f2ebfff5 65%,#e7e5ffed);border:1px solid #fffcffdb;box-shadow:inset 0 1px 4px white,0 6px 22px #190c501a}
+.hero{display:grid;grid-template-columns:1fr auto;align-items:center;padding:17px 20px;gap:3px;background:linear-gradient(112deg,#ffe5fb,#f5eeff 60%,#e6daff);border-radius:20px}
+.hero h1{font-size:20px;margin:0}.hero p{grid-column:1/-1;margin:0;max-width:none;color:#584470}.hero .read{grid-column:2;grid-row:1/3;background:linear-gradient(112deg,#b72e96,#7134bf);padding:9px 12px}.hero button{color:#96278e}
+.chat{margin-top:10px;padding:11px 17px}.bubble{background:linear-gradient(#ffed94,#ffd35b);color:#673848}.chat+.chat .bubble{background:linear-gradient(#ffb8ed,#ef84d4);color:#70215c}.join{background:#e6daff;color:#61279e}.chat+.chat .join{background:#fbd9f4;color:#892472}
+.home section,main>section.line{color:white;display:flex;align-items:center;justify-content:space-between;margin:20px 3px 11px}.home em{color:#ffdcf7}
+.roster{overflow:hidden;border-radius:20px}.member{background:none;border:0;box-shadow:none;padding:11px 19px;margin:0;border-radius:0}.member+.member{border-top:1px solid #b887cb38}.level{color:#79429f}.tag{font-size:12px}.rank0{background:#ffebac}.rank1{background:#ffdcf5;color:#872775}.rank2{background:#e4ddfc;color:#5c438e}
+.dock{background:linear-gradient(100deg,#fff5fdf7,#f3edfffa,#faedfffa);border-top:1px solid white;backdrop-filter:blur(18px);z-index:3}
+nav a{color:#614b82}nav .on,.empty a,dialog button,form button{background:linear-gradient(120deg,#bc2c91,#7837bc);color:white;box-shadow:inset 0 1px 4px #ffffff4d,0 4px 10px #963ecf33}nav .on:hover,.empty a:hover,dialog button:hover,.gear:hover{color:white}
+dialog:has(.poster){padding:0;max-height:92dvh;width:min(94vw,60dvh);overflow:auto;background:#342567;border-radius:20px}
+.poster{display:block;width:100%}dialog:has(.poster)>button{position:absolute;right:10px;top:10px;margin:0;background:#241957d9;border:1px solid #fffd;padding:7px 14px}dialog::backdrop{background:#0e0b3ac9;backdrop-filter:blur(6px)}
+.mascot{margin:0 auto 15px;width:82px;height:82px}
+@media(max-width:920px){.home{gap:16px;grid-template-columns:1fr 1.15fr}.hero{padding:13px}.hero .read{font-size:12px;padding:7px 8px}.hero h1{font-size:17px}.hero p{font-size:13px}}
+@media(max-width:760px){.home{display:block}header,main:has(.home){width:min(540px,92%)}header{height:73px}.cover{aspect-ratio:1.21;margin-bottom:14px;border-radius:22px}.cover span{height:15%;font-size:15px}.hero{padding:14px 16px}.chat{padding:12px}.member{padding:12px 16px}header b{font-size:19px}header button:first-child{width:42px;height:42px}.dock{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}}
+@media(max-width:390px){.hero .read{grid-row:1/2}.hero h1{grid-column:1/-1}.hero p{font-size:12px}.hero .read svg{width:14px}.chat strong{font-size:14px}}
+</style>
+<header></header><main></main><div class="dock"><nav aria-label="길드 메뉴"></nav></div><dialog><div></div><button onclick="this.parentNode.close()">닫기</button></dialog>
+<script>
+const $=x=>document.querySelector(x),paths=[
+'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 4q6 3 0 7m1 4q4 1 4 6',
+'M8 3h8v7a4 4 0 0 1-8 0z M8 5H3q0 7 5 7m8-7h5q0 7-5 7m-4 2v6m-5 1h10',
+'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',
+'M5 22V3q4-2 8 0t8 0v11q-4 2-8 0t-8 0',
+'M6 2h12q2 0 2 2v16q0 2-2 2H6q-2 0-2-2V4q0-2 2-2M8 7h8M8 12h.2m4 0h.2m4 0h.2M8 17h.2m4 0h.2m4 0h.2',
+'M3 6q0-3 4-3h10q4 0 4 4v8q0 3-4 3H9l-6 4zM8 9h8m-8 4h5',
+'M7 6h10q4 0 5 10 0 6-5 2l-2-2H9l-2 2q-5 4-5-2Q3 6 7 6M6 11h4m-2-2v4m7-1h.1m2-2h.1',
+'M9 6l6 6-6 6','M3 10v5h5l12 5V4L8 10zM8 15l2 6H6l-2-6',
+'M10 2h4l1 3 3 1 3 0 1 4-2 2 2 3-2 3-3 0-2 2-1 2h-4l-1-3-3-1-3 0-1-4 2-2-2-3 2-3h3l2-1zM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0']
+function icon(i){return '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[i]+'"/></svg>'}
+
+
+
+</script>
+<script>
+function showPoster(){popup('<img class="poster" src="./poster.webp" alt="길드원 모집. 24레벨 이상, 스펙 상담. 주간 기여도 600점 이상, 길퀘 꾸준히 참여, 매주 성벽 참여. 단톡방 참여 필수, 대화는 자유. 참여가 어려운 날은 미리 알려주세요. 카카오톡 협타디 젤리 가입문의">')}
+const link=''
+function popup(html){$('dialog div').innerHTML=html;$('dialog').showModal()}
+$('header').innerHTML='<button aria-label="첫 화면" onclick="location.hash=\'members\'"></button><div><b>젤리 길드</b><small>협동타워디펜스 · 젤리 마왕군 아지트</small></div><button aria-label="관리자 메뉴" class="end gear">'+icon(9)+'</button>'
+
+paths.push('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2M7 10V7a5 5 0 0 1 10 0v3M12 15v2')
+const menu=[['유저정보','#members',0],['공지','#notice',8],['공략','#guide',2],['마신석 계산기','https://apsalman.github.io/demon-calculator.html',4],['유닛 배치','https://apsalman.github.io/unit-placement.html',9],['건의사항','#ideas',5]]
+const people=[['포도젤리',28,0],['딸기젤리',27,1],['소다젤리',26,2],['망고젤리',25,2],['민트젤리',24,2]]
+function home(){return `<div class="home"><button class="cover" onclick="showPoster()"><img src="./lake.webp" alt="협동 타워디펜스 Jelly"><span>길드원 모집 안내 ${icon(7)}</span></button><div><div class="hero"><button onclick="location.hash='notice'">${icon(8)} 길드 공지 ${icon(7)}</button><h1>젤리 길드 참여 안내</h1><p>주간 퀘스트 600점 이상 · 성벽 주 1회 참여</p><button class="read" onclick="location.hash='notice'">공지 전체 보기 ${icon(7)}</button></div>
+<a href="https://open.kakao.com/o/gahhxNBi" target="_blank" rel="noopener" class="chat box"><span class="bubble">${icon(5)}</span><div><strong>젤리 길드 오픈채팅</strong><small>카카오톡에서 함께 이야기해요</small></div><span class="join end">참여하기 ↗</span></a>
+<a href="https://open.kakao.com/o/sL20QYVi" target="_blank" rel="noopener" class="chat box"><span class="bubble">${icon(5)}</span><div><strong>젤리 가입 문의 오픈채팅</strong><small>길드 가입은 여기서 문의해 주세요</small></div><span class="join end">문의하기 ↗</span></a>
+
+<section><h2>길드원 <em>${people.length}</em></h2><small>미리보기용 예시 명단</small></section><div class="roster box">
+${people.map(([n,l,r])=>`<div class="member"><span class="level">Lv.${l}</span><strong>${n}</strong><span class="tag rank${r}">${['길마','부길마','길드원'][r]}</span></div>`).join('')}</div></div></div>`}
+function post(title,date,body,open=false){return `<details ${open?'open':''}><summary><div>${title}<time>2026.11.${date} · 요약</time></div>${icon(7)}</summary><div class="extra">${body}\n\n${link}</div></details>`}
+function notice(){return '<section class="line"><h2>길드 공지</h2><a href="#members">길드원 목록으로</a></section>'+post('길드 퀘스트 참여 및 규칙 안내','16',`<b>미접속</b>　사전 연락 없이 2일 이상 미접속 시 추방
+<b>길드 퀘스트</b>　주간 770점 중 600점 이상 필수. 미달 시 경고 1회 후 추방
+<b>성벽</b>　주 1회 이상 참여 필수
+
+개인 일정으로 참여가 어렵다면 미리 운영진에게 알려 주세요. 본인 점수는 개인톡으로 문의해 주세요.`,true)+post('1.7.2 업데이트 핵심 요약','18',`11월 19일 업데이트 안내
+• 블랙 프라이데이 이벤트 및 고대청룡 ‘물범’ 스킨
+• 월드·협동·마왕군 채팅 채널 분리
+• 특성 자동 연속 재설정 및 연출 건너뛰기
+• 길드장 14일 이상 미접속 시 자동 위임
+• 계정 연동 정보당 게임 계정 1개로 제한`)}
+
+function form(admin){
+return `<form><input aria-label="공략 비밀번호" placeholder="${admin?'새 비밀번호 (8자 이상)':'공략 비밀번호'}" type="password" required minlength="${admin?8:1}" maxlength="128" autocomplete="${admin?'new':'current'}-password">
+${admin?'<input aria-label="새 비밀번호 확인" type="password" required placeholder="새 비밀번호 확인" autocomplete="new-password" maxlength="128">':''}
+<button>${admin?'비밀번호 저장':'공략 열기'}</button><output role="status"></output></form>`}
+async function seal(value,password){
+ const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12))
+ const key=await derive(password,salt)
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(value))
+ return btoa(String.fromCharCode(...salt,...iv,...new Uint8Array(cipher)))
+}
+async function unseal(raw,password){
+ const bytes=Uint8Array.from(atob(raw.trim()),c=>c.charCodeAt(0))
+ const key=await derive(password,bytes.slice(0,16))
+ const result=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},key,bytes.slice(28))
+ return new TextDecoder().decode(result)
+}
+async function derive(password,salt){
+ const secret=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},secret,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+function bind(f,admin){
+ f.onsubmit=async e=>{
+ e.preventDefault()
+ const [pw,next,confirm]=f.querySelectorAll('input'),out=f.querySelector('output'),btn=f.querySelector('button')
+ if(admin&&(next.value!==confirm.value||next.value.trim().length<12||next.value===pw.value)){out.textContent='현재 비밀번호와 다른 12자 이상의 새 비밀번호를 두 번 입력해 주세요.';return}
+ btn.disabled=true;out.textContent='확인 중…'
+ try{
+ const res=await fetch('./guide.enc',{cache:'no-store'})
+ if(!res.ok)throw Error()
+ const html=await unseal(await res.text(),pw.value)
+ if(!f.isConnected)return
+ if(admin){
+ const enc=await seal(html,next.value)
+ if((await unseal(enc,next.value))!==html)throw Error()
+ f.reset()
+ if(location.hash==='#guide')render()
+ out.innerHTML='<button type="button">암호화된 내용 복사</button><a href="https://github.com/kishyu-daldal/jelly/edit/main/guide.enc" target="_blank" rel="noopener">GitHub 편집기 열기 ↗</a><p>복사한 내용으로 파일 전체를 교체하고 Commit changes를 눌러 주세요. 배포 후 새 비밀번호가 적용돼요.</p>'
+ out.querySelector('button').onclick=async ev=>{try{await navigator.clipboard.writeText(enc);ev.target.textContent='복사 완료'}catch{const field=document.createElement('textarea');field.value=enc;out.append(field);field.select()}}
+ }else{
+ f.reset();$('main').innerHTML=html;const lock=document.createElement('button');lock.textContent='다시 잠그기';lock.className='tag';lock.onclick=render;$('main section').className='line';$('main section').append(lock)}
+ }catch(err){out.textContent=err.name==='OperationError'?'비밀번호가 맞지 않아요.':'공략을 열 수 없어요. 연결 상태를 확인해 주세요.'}finally{btn.disabled=false}
+ }}
+$('.gear').onclick=()=>{
+ popup('<h2>공략 비밀번호 변경</h2><p>저장소 관리자 전용이에요. 새 비밀번호로 공략을 암호화한 뒤 GitHub에서 변경을 확정해 주세요. 이전 버전은 기존 비밀번호로 열 수 있어요.</p>'+form(true))
+ const f=$('dialog form')
+ f.insertAdjacentHTML('afterbegin','<input type="password" required aria-label="현재 비밀번호" placeholder="현재 비밀번호" autocomplete="current-password">')
+ f.querySelectorAll('input')[1].placeholder='새 비밀번호 (12자 이상)'
+ f.querySelector('button').textContent='새 비밀번호로 암호화'
+ bind(f,true)
+}
+$('dialog').onclose=()=>{$('dialog div').innerHTML=''}
+function render(){
+const h=location.hash||'#members'
+$('nav').innerHTML=menu.map(([n,url,i])=>`<a href="${url}" ${url.startsWith('https')?'target="_blank" rel="noopener noreferrer" aria-label="'+n+' (새 창)"':url===h?'class="on" aria-current="page"':''}>${icon(i)}${n}</a>`).join('')
+$('main').innerHTML=h==='#guide'?`<section class="lock box">${icon(10)}<h2>길드 전용 공략</h2><p>운영진에게 받은 비밀번호를 입력해 주세요.</p>${form(false)}</section>`:h==='#notice'?notice():h==='#ideas'?`<div class="empty box"><div class="mascot"></div><h2>건의사항 준비 중</h2><p>길드 운영에 대한 의견을 남기는 공간이에요.</p><a href="#members">첫 화면으로</a></div>`:home()
+if(h==='#guide')bind($('main form'),false)
+window.scrollTo(0,0)}
+onhashchange=render
+onpagehide=()=>{if(location.hash==='#guide')render()}
+render()
+</script></html>
