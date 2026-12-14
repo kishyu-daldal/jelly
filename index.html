@@ -184,7 +184,7 @@ function manage(){
  const label=$('#connection')
  request().then(d=>{label.textContent='저장소 연결됨 · 길드원 '+d.people.length+'명 · 공지 '+d.posts.length+'건'}).catch(()=>{label.textContent='저장소에 연결하지 못했어요. 다시 열어 주세요.'})
  return}
- popup('<h2>길드 관리</h2><div class="shortcuts">'+tool('길드원 관리',"go(0)")+tool('공지 관리',"go(1)")+tool('공략 관리',"go(2)")+tool('공략 비밀번호 변경','changeKey()')+tool('관리자 로그아웃','logout()')+'</div>')
+ popup('<h2>길드 관리</h2><div class="shortcuts">'+tool('길드원 관리',"go(0)")+tool('공지 관리',"go(1)")+tool('공략 관리',"go(2)")+tool('관리자 비밀번호 변경','changeAdminPassword()')+tool('공략 비밀번호 변경','changeKey()')+tool('관리자 로그아웃','logout()')+'</div>')
 }
 function go(i){dialog.close();location.hash=['members','notice','guide'][i];render();if(!i)document.querySelector('.roster').previousElementSibling.scrollIntoView()}
 function logout(){admin='';reader='';guides=null;dialog.close();render(false);show('관리자 로그아웃 완료')}
@@ -218,6 +218,19 @@ function edit(k,i){
  render(false);show(name+' 저장 완료')
  if(k==='people')document.querySelectorAll('.member')[next.indexOf(val)]?.scrollIntoView({block:'center'})
  else{const row=document.querySelectorAll('main details')[next.indexOf(val)];if(row){row.open=true;row.scrollIntoView({block:'start'})}}
+ })
+}
+function changeAdminPassword(){
+ modal('관리자 비밀번호 변경','<p>변경하면 관리자 모드가 종료돼요. 공략 열람 비밀번호는 그대로 유지돼요.</p>'+
+ field('현재 관리자 비밀번호','current','','password').replace('autocomplete="off"','autocomplete="current-password"')+
+ field('새 관리자 비밀번호 (12~120자)','next','','password').replace('autocomplete="off"','autocomplete="new-password" minlength="12"')+
+ field('새 관리자 비밀번호 확인','again','','password').replace('autocomplete="off"','autocomplete="new-password" minlength="12"')+
+ '<small>길드원과 공유하는 공략 비밀번호와 다르게 설정해 주세요.</small>','관리자 비밀번호 변경',async x=>{
+ if(x.next!==x.again)throw Error('새 비밀번호 두 칸이 일치하지 않아요.')
+ if(x.next===x.current||x.next===admin||x.next===reader||x.next.trim().length<12||x.next!==x.next.trim())throw Error('현재와 다른 12자 이상의 새 비밀번호를 앞뒤 공백 없이 입력해 주세요.')
+ const d=await request({password:x.current,field:'adminPassword',value:x.next,rev:state.rev})
+ apply(d);admin='';reader='';guides=null;render(false)
+ show('관리자 비밀번호가 변경됐어요. 새 비밀번호로 다시 로그인해 주세요.')
  })
 }
 function changeKey(){
