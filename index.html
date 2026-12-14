@@ -64,12 +64,12 @@ $('header').innerHTML='<button aria-label="첫 화면" onclick="location.hash=\'
 
 paths.push('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2M7 10V7a5 5 0 0 1 10 0v3M12 15v2')
 const menu=[['유저정보','#members',0],['공지','#notice',8],['공략','#guide',2],['마신석 계산기','https://apsalman.github.io/demon-calculator.html',4],['유닛 배치','https://apsalman.github.io/unit-placement.html',9],['건의사항','#ideas',5]]
-const people=[['포도젤리',28,0],['딸기젤리',27,1],['소다젤리',26,2],['망고젤리',25,2],['민트젤리',24,2]]
+const people=[["숑이팬션",30,0],["해줘잉",28,1],["동2",28,1],["먼달호랑",28,1],["훈이다",28,1],["비카츄",31,2],["Tak2",26,2],["물렸을땐버물리",26,2],["동이동이",29,2],["낙마",29,2],["이용자",27,2],["명2",26,2],["로송",27,2],["다알",28,2],["DEMON8972615",29,2],["햘쨕",28,2],["재민쨩",29,2],["떽띠멍멍",27,2],["노인정지팡이도둑",27,2],["구름그린그림",27,2],["황설빈",27,2],["각혈맛사탕",29,2],["짜둥몬",26,2],["차찾",29,2],["소풍",26,2]]
 function home(){return `<div class="home"><button class="cover" onclick="showPoster()"><img src="./lake.webp" alt="협동 타워디펜스 Jelly"><span>길드원 모집 안내 ${icon(7)}</span></button><div><div class="hero"><button onclick="location.hash='notice'">${icon(8)} 길드 공지 ${icon(7)}</button><h1>젤리 길드 참여 안내</h1><p>주간 퀘스트 600점 이상 · 성벽 주 1회 참여</p><button class="read" onclick="location.hash='notice'">공지 전체 보기 ${icon(7)}</button></div>
 <a href="https://open.kakao.com/o/gahhxNBi" target="_blank" rel="noopener" class="chat box"><span class="bubble">${icon(5)}</span><div><strong>젤리 길드 오픈채팅</strong><small>카카오톡에서 함께 이야기해요</small></div><span class="join end">참여하기 ↗</span></a>
 <a href="https://open.kakao.com/o/sL20QYVi" target="_blank" rel="noopener" class="chat box"><span class="bubble">${icon(5)}</span><div><strong>젤리 가입 문의 오픈채팅</strong><small>길드 가입은 여기서 문의해 주세요</small></div><span class="join end">문의하기 ↗</span></a>
 
-<section><h2>길드원 <em>${people.length}</em></h2><small>미리보기용 예시 명단</small></section><div class="roster box">
+<section><h2>길드원 <em>${people.length}</em></h2></section><div class="roster box">
 ${people.map(([n,l,r])=>`<div class="member"><span class="level">Lv.${l}</span><strong>${n}</strong><span class="tag rank${r}">${['길마','부길마','길드원'][r]}</span></div>`).join('')}</div></div></div>`}
 function post(title,date,body,open=false){return `<details ${open?'open':''}><summary><div>${title}<time>2026.11.${date} · 요약</time></div>${icon(7)}</summary><div class="extra">${body}\n\n${link}</div></details>`}
 function notice(){return '<section class="line"><h2>길드 공지</h2><a href="#members">길드원 목록으로</a></section>'+post('길드 퀘스트 참여 및 규칙 안내','16',`<b>미접속</b>　사전 연락 없이 2일 이상 미접속 시 추방
