@@ -181,6 +181,7 @@ function manage(){
  const d=await request({password:x.pw,field:'login'})
  apply(d);admin=x.pw;render(false);show('관리자 모드가 켜졌어요.')
  })
+ dialog.firstElementChild.insertAdjacentHTML('beforeend','<div class="shortcuts">'+tool('관리자 비밀번호 변경','changeAdminPassword()')+'</div>')
  const label=$('#connection')
  request().then(d=>{label.textContent='저장소 연결됨 · 길드원 '+d.people.length+'명 · 공지 '+d.posts.length+'건'}).catch(()=>{label.textContent='저장소에 연결하지 못했어요. 다시 열어 주세요.'})
  return}
@@ -221,14 +222,15 @@ function edit(k,i){
  })
 }
 function changeAdminPassword(){
- modal('관리자 비밀번호 변경','<p>변경하면 관리자 모드가 종료돼요. 공략 열람 비밀번호는 그대로 유지돼요.</p>'+
+ modal('관리자 비밀번호 변경','<p>관리자 모드에 로그인할 때 쓰는 비밀번호예요. 변경 후에는 다시 로그인해 주세요. 공략 열람 비밀번호는 그대로 유지돼요.</p>'+
  field('현재 관리자 비밀번호','current','','password').replace('autocomplete="off"','autocomplete="current-password"')+
  field('새 관리자 비밀번호 (12~120자)','next','','password').replace('autocomplete="off"','autocomplete="new-password" minlength="12"')+
  field('새 관리자 비밀번호 확인','again','','password').replace('autocomplete="off"','autocomplete="new-password" minlength="12"')+
  '<small>길드원과 공유하는 공략 비밀번호와 다르게 설정해 주세요.</small>','관리자 비밀번호 변경',async x=>{
  if(x.next!==x.again)throw Error('새 비밀번호 두 칸이 일치하지 않아요.')
  if(x.next===x.current||x.next===admin||x.next===reader||x.next.trim().length<12||x.next!==x.next.trim())throw Error('현재와 다른 12자 이상의 새 비밀번호를 앞뒤 공백 없이 입력해 주세요.')
- const d=await request({password:x.current,field:'adminPassword',value:x.next,rev:state.rev})
+ const latest=await request({password:x.current,field:'login'})
+ const d=await request({password:x.current,field:'adminPassword',value:x.next,rev:latest.rev})
  apply(d);admin='';reader='';guides=null;render(false)
  show('관리자 비밀번호가 변경됐어요. 새 비밀번호로 다시 로그인해 주세요.')
  })
@@ -249,9 +251,15 @@ $('nav').innerHTML=menu.map(([n,url,i])=>`<a href="${url}" ${url.startsWith('htt
 $('main').innerHTML=h==='#guide'?guideView():h==='#notice'?notice():h==='#ideas'?`<div class="empty box"><div class="mascot"></div><h2>건의사항 준비 중</h2><p>길드 운영에 대한 의견을 남기는 공간이에요.</p><a href="#members">첫 화면으로</a></div>`:home()
 if(h==='#guide'&&!guides)bindGuide($('main form'))
 if(scroll)window.scrollTo(0,0)}
-onhashchange=()=>{render();refresh()}
+onhashchange=()=>{render();refresh();checkAdminLink()}
 onpagehide=()=>{admin='';guides=null;reader='';dialog.close();render(false)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
 render()
 refresh()
+function checkAdminLink(){
+ if(location.hash!=='#admin-password')return
+ history.replaceState(null,'',location.pathname+location.search+'#members')
+ changeAdminPassword()
+}
+checkAdminLink()
 </script></html>
