@@ -38,8 +38,9 @@ dialog:has(.poster){padding:0;max-height:92dvh;width:min(94vw,60dvh);overflow:au
 @media(max-width:920px){.hero{padding:13px}.hero .read{font-size:12px;padding:7px 8px}.hero h1{font-size:17px}.hero p{font-size:13px}}
 @media(max-width:760px){.home{display:block}header,main:has(.home){width:min(540px,92%)}header{height:73px}.cover{aspect-ratio:1.21;margin-bottom:14px;border-radius:22px}.cover span{height:15%;font-size:15px}.hero{padding:14px 16px}.chat{padding:12px}.member{padding:12px 16px}header b{font-size:19px}header button:first-child{width:42px;height:42px}.dock{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}}
 @media(max-width:390px){.hero .read{grid-row:1/2}.hero h1{grid-column:1/-1}.hero p{font-size:12px}.hero .read svg{width:14px}.chat strong{font-size:14px}}
+#status{width:min(600px,92%);margin:0 auto 14px;padding:10px 14px;background:#f8ecff;color:#632584;border-radius:14px;font-weight:bold}#status button{text-decoration:underline;margin:0 5px}.edit{background:#f5e5ff;color:#6d277d;padding:6px 12px;font-size:13px;font-weight:bold;border-radius:12px;flex:none}.member .edit{margin-left:auto}.member strong,.hero h1,.hero p,summary>div{overflow-wrap:anywhere;min-width:0}.hero{grid-template-columns:minmax(0,1fr) auto}.member{gap:8px;flex-wrap:wrap}.member .tag{white-space:nowrap}.options{text-align:right;margin-bottom:8px}dialog{max-height:88dvh;overflow:auto}.manage{text-align:left}.manage label{display:block;font-weight:bold;margin-top:11px}.manage input,.manage select,.manage textarea{font:inherit;font-weight:400;color:#332047}.manage select,.manage textarea{display:block;border-radius:11px;border:1px solid #d7cfed;padding:11px;width:100%;margin-top:5px}.manage input[type=checkbox]{width:auto;accent-color:#8532b2}.manage output{white-space:normal}.shortcuts{display:grid;gap:8px}.shortcuts button{width:100%;margin:0;padding:12px;font-size:15px}#message:not(:empty){position:fixed;bottom:110px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;border-radius:16px;background:#301857;color:#fff;padding:12px 19px;z-index:10}details{scroll-margin-top:15px}td{overflow-wrap:anywhere}.extra table{table-layout:fixed}.hero h1{grid-column:1}.hero p{white-space:pre-line}
 </style>
-<header></header><main></main><div class="dock"><nav aria-label="길드 메뉴"></nav></div><dialog><div></div><button onclick="this.parentNode.close()">닫기</button></dialog>
+<header></header><div id="status" hidden>관리자 모드 <button onclick="manage()">관리 메뉴</button> · <button onclick="logout()">로그아웃</button></div><main></main><div id="message" role="status"></div><div class="dock"><nav aria-label="길드 메뉴"></nav></div><dialog><div></div><button onclick="this.parentNode.close()">닫기</button></dialog>
 <script>
 const $=x=>document.querySelector(x),paths=[
 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M17 4q6 3 0 7m1 4q4 1 4 6',
@@ -64,34 +65,18 @@ $('header').innerHTML='<button aria-label="첫 화면" onclick="location.hash=\'
 
 paths.push('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M6 10h12q2 0 2 2v8q0 2-2 2H6q-2 0-2-2v-8q0-2 2-2M7 10V7a5 5 0 0 1 10 0v3M12 15v2')
 const menu=[['유저정보','#members',0],['공지','#notice',8],['공략','#guide',2],['마신석 계산기','https://apsalman.github.io/demon-calculator.html',4],['유닛 배치','https://apsalman.github.io/unit-placement.html',9],['건의사항','#ideas',5]]
-const people=[["숑이팬션",30,0],["해줘잉",28,1],["동2",28,1],["먼달호랑",28,1],["훈이다",28,1],["비카츄",31,2],["Tak2",26,2],["물렸을땐버물리",26,2],["동이동이",29,2],["낙마",29,2],["이용자",27,2],["명2",26,2],["로송",27,2],["다알",28,2],["DEMON8972615",29,2],["햘쨕",28,2],["재민쨩",29,2],["떽띠멍멍",27,2],["노인정지팡이도둑",27,2],["구름그린그림",27,2],["황설빈",27,2],["각혈맛사탕",29,2],["짜둥몬",26,2],["차찾",29,2],["소풍",26,2]]
-function home(){return `<div class="home"><button class="cover" onclick="showPoster()"><img src="./lake.webp" alt="협동 타워디펜스 Jelly"><span>길드원 모집 안내 ${icon(7)}</span></button><div><div class="hero"><button onclick="location.hash='notice'">${icon(8)} 길드 공지 ${icon(7)}</button><h1>젤리 길드 참여 안내</h1><p>주간 퀘스트 600점 이상 · 성벽 주 1회 참여</p><button class="read" onclick="location.hash='notice'">공지 전체 보기 ${icon(7)}</button></div>
+const initial={"people": [["숑이팬션", 30, 0], ["해줘잉", 28, 1], ["동2", 28, 1], ["먼달호랑", 28, 1], ["훈이다", 28, 1], ["비카츄", 31, 2], ["Tak2", 26, 2], ["물렸을땐버물리", 26, 2], ["동이동이", 29, 2], ["낙마", 29, 2], ["이용자", 27, 2], ["명2", 26, 2], ["로송", 27, 2], ["다알", 28, 2], ["DEMON8972615", 29, 2], ["햘쨕", 28, 2], ["재민쨩", 29, 2], ["떽띠멍멍", 27, 2], ["노인정지팡이도둑", 27, 2], ["구름그린그림", 27, 2], ["황설빈", 27, 2], ["각혈맛사탕", 29, 2], ["짜둥몬", 26, 2], ["차찾", 29, 2], ["소풍", 26, 2]], "posts": [{"title": "길드 퀘스트 참여 및 규칙 안내", "date": "2026-11-16", "body": "미접속　사전 연락 없이 2일 이상 미접속 시 추방\n길드 퀘스트　주간 770점 중 600점 이상 필수. 미달 시 경고 1회 후 추방\n성벽　주 1회 이상 참여 필수\n\n개인 일정으로 참여가 어렵다면 미리 운영진에게 알려 주세요. 본인 점수는 개인톡으로 문의해 주세요.", "pin": true, "summary": "주간 퀘스트 600점 이상 · 성벽 주 1회 참여"}, {"title": "1.7.2 업데이트 핵심 요약", "date": "2026-11-18", "body": "11월 19일 업데이트 안내\n• 블랙 프라이데이 이벤트 및 고대청룡 ‘물범’ 스킨\n• 월드·협동·마왕군 채팅 채널 분리\n• 특성 자동 연속 재설정 및 연출 건너뛰기\n• 길드장 14일 이상 미접속 시 자동 위임\n• 계정 연동 정보당 게임 계정 1개로 제한", "pin": false, "summary": ""}], "guide": "", "rev": "offline"}
+function home(){return `<div class="home"><button class="cover" onclick="showPoster()"><img src="./lake.webp" alt="협동 타워디펜스 Jelly"><span>길드원 모집 안내 ${icon(7)}</span></button><div><div class="hero"><button onclick="location.hash='notice'">${icon(8)} 길드 공지 ${icon(7)}</button><h1>${esc(hero()?.title||"길드 공지")}</h1><p>${esc(hero()?.summary||hero()?.body.slice(0,65))}</p><button class="read" onclick="location.hash='notice'">공지 전체 보기 ${icon(7)}</button></div>
 <a href="https://open.kakao.com/o/gahhxNBi" target="_blank" rel="noopener" class="chat box"><span class="bubble">${icon(5)}</span><div><strong>젤리 길드 오픈채팅</strong><small>카카오톡에서 함께 이야기해요</small></div><span class="join end">참여하기 ↗</span></a>
 <a href="https://open.kakao.com/o/sL20QYVi" target="_blank" rel="noopener" class="chat box"><span class="bubble">${icon(5)}</span><div><strong>젤리 가입 문의 오픈채팅</strong><small>길드 가입은 여기서 문의해 주세요</small></div><span class="join end">문의하기 ↗</span></a>
 
-<section><h2>길드원 <em>${people.length}</em></h2></section><div class="roster box">
-${people.map(([n,l,r])=>`<div class="member"><span class="level">Lv.${l}</span><strong>${n}</strong><span class="tag rank${r}">${['길마','부길마','길드원'][r]}</span></div>`).join('')}</div></div></div>`}
-function post(title,date,body,open=false){return `<details ${open?'open':''}><summary><div>${title}<time>2026.11.${date} · 요약</time></div>${icon(7)}</summary><div class="extra">${body}\n\n${link}</div></details>`}
-function notice(){return '<section class="line"><h2>길드 공지</h2><a href="#members">길드원 목록으로</a></section>'+post('길드 퀘스트 참여 및 규칙 안내','16',`<b>미접속</b>　사전 연락 없이 2일 이상 미접속 시 추방
-<b>길드 퀘스트</b>　주간 770점 중 600점 이상 필수. 미달 시 경고 1회 후 추방
-<b>성벽</b>　주 1회 이상 참여 필수
-
-개인 일정으로 참여가 어렵다면 미리 운영진에게 알려 주세요. 본인 점수는 개인톡으로 문의해 주세요.`,true)+post('1.7.2 업데이트 핵심 요약','18',`11월 19일 업데이트 안내
-• 블랙 프라이데이 이벤트 및 고대청룡 ‘물범’ 스킨
-• 월드·협동·마왕군 채팅 채널 분리
-• 특성 자동 연속 재설정 및 연출 건너뛰기
-• 길드장 14일 이상 미접속 시 자동 위임
-• 계정 연동 정보당 게임 계정 1개로 제한`)}
-
-function form(admin){
-return `<form><input aria-label="공략 비밀번호" placeholder="${admin?'새 비밀번호 (8자 이상)':'공략 비밀번호'}" type="password" required minlength="${admin?8:1}" maxlength="128" autocomplete="${admin?'new':'current'}-password">
-${admin?'<input aria-label="새 비밀번호 확인" type="password" required placeholder="새 비밀번호 확인" autocomplete="new-password" maxlength="128">':''}
-<button>${admin?'비밀번호 저장':'공략 열기'}</button><output role="status"></output></form>`}
+<section><h2>길드원 <em>${state.people.length}</em></h2>${more('people')}</section><div class="roster box">
+${memberList()}</div></div></div>`}
 async function seal(value,password){
  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12))
  const key=await derive(password,salt)
  const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(value))
- return btoa(String.fromCharCode(...salt,...iv,...new Uint8Array(cipher)))
+ const buf=new Uint8Array(28+cipher.byteLength);buf.set(salt);buf.set(iv,16);buf.set(new Uint8Array(cipher),28);let str="";for(let i=0;i<buf.length;i+=8192)str+=String.fromCharCode(...buf.subarray(i,i+8192));return btoa(str)
 }
 async function unseal(raw,password){
  const bytes=Uint8Array.from(atob(raw.trim()),c=>c.charCodeAt(0))
@@ -103,44 +88,154 @@ async function derive(password,salt){
  const secret=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey'])
  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},secret,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
 }
-function bind(f,admin){
+const endpoint='https://jelly-guild-board.kishyujd.chatgpt.site/board'
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;")
+const today=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10)
+const roles=['길마','부길마','길드원']
+let state=initial,admin='',reader='',guides=null,busy=false
+const dialog=$('dialog')
+const tool=(title,action)=>'<button type="button" class="edit" onclick="'+action+'">'+title+'</button>'
+const more=field=>admin?tool('+ 추가',"edit('"+field+"',-1)"):''
+function show(msg){const el=$('#message');el.textContent=msg;clearTimeout(show.timer);show.timer=setTimeout(()=>el.textContent='',4200)}
+async function request(payload){
+ const res=await fetch(endpoint,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000),...(payload?{method:'POST',body:JSON.stringify(payload)}:{})})
+ const data=await res.json()
+ if(!res.ok)throw Error(data.error||'저장에 실패했어요.')
+ if(!data.rev||!data.people||!data.posts||!data.guide)throw Error('데이터를 확인하지 못했어요.')
+ return data
+}
+function apply(data){
+ if(data.guide!==state.guide){reader='';guides=null}
+ state=data
+}
+async function refresh(){
+ const before=state
+ if(busy||dialog.open||admin)return
+ try{const d=await request();if(before===state&&!admin&&!dialog.open&&state.rev!==d.rev){apply(d);render(false)}}
+ catch{if(state===initial)show('최신 목록을 불러오지 못해 기본 정보를 표시해요.')}
+}
+function hero(){return state.posts.find(p=>p.pin)||state.posts[0]}
+function memberList(){return state.people.map(([n,l,r],i)=>`<div class="member"><span class="level">Lv.${l}</span><strong>${esc(n)}</strong><span class="tag rank${r}">${roles[r]}</span>${admin?tool('수정',"edit('people',"+i+")"):''}</div>`).join('')}
+function articles(list,key){
+ return list.map((p,i)=>`<details ${p.pin?'open':''}><summary><div>${p.pin?'<span class="tag">고정</span> ':''}${esc(p.title)}<time>${esc(p.date.replaceAll('-','.'))}</time></div>${icon(7)}</summary><div class="extra">${admin?'<div class="options">'+tool('수정',"edit('"+key+"',"+i+")")+'</div>':''}${bodyHTML(p.body)}</div></details>`).join('')
+}
+function bodyHTML(s){
+ return s.split(/(^(?:\|.*\|(?:\n|$))+)/gm).map(t=>{
+ if(!t.startsWith('|')||!t.trim().endsWith('|'))return esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>')
+ return '<table>'+t.trim().split('\n').map((row,i)=>'<tr>'+row.slice(1,-1).split('|').map(val=>i?'<td>'+esc(val)+'</td>':'<th>'+esc(val)+'</th>').join('')+'</tr>').join('')+'</table>'
+ }).join('')
+}
+function notice(){return '<section class="line"><h2>길드 공지</h2>'+more('posts')+'<a href="#members">길드원 목록으로</a></section>'+articles(state.posts,'posts')}
+function decodeGuides(raw){
+ if(raw.trim().startsWith('['))return JSON.parse(raw)
+ const tpl=document.createElement('template')
+ tpl.innerHTML=raw
+ const result=[...tpl.content.querySelectorAll('details')].map(d=>{
+ const title=d.querySelector('summary div').firstChild.textContent.trim()
+ const date=d.querySelector('time').textContent.slice(0,10).replaceAll('.','-')
+ const box=d.querySelector('.extra')
+ box.querySelectorAll('b').forEach(b=>b.replaceWith('**'+b.textContent+'**'))
+ box.querySelectorAll('table').forEach(t=>t.replaceWith('\n'+[...t.rows].map(r=>'|'+[...r.cells].map(c=>c.textContent).join('|')+'|').join('\n')+'\n'))
+ return {title,date,body:box.textContent.trim()}
+ })
+ if(!result.length)throw Error('공략 형식을 확인해 주세요.')
+ return result
+}
+function guideView(){
+ if(!guides)return `<section class="lock box">${icon(10)}<h2>길드 전용 공략</h2><p>${admin?'편집하려면 기존 공략 비밀번호로 잠금을 풀어 주세요.':'운영진에게 받은 비밀번호를 입력해 주세요.'}</p><form><input type="password" aria-label="공략 비밀번호" placeholder="공략 비밀번호" required autocomplete="off"><button>공략 열기</button><output role="status"></output></form></section>`
+ return '<section class="line"><h2>길드 공략</h2>'+more('guides')+tool('다시 잠그기','lockGuide()')+'</section>'+articles(guides,'guides')
+}
+function lockGuide(){guides=null;reader='';render()}
+function bindGuide(f){
  f.onsubmit=async e=>{
  e.preventDefault()
- const [pw,next,confirm]=f.querySelectorAll('input'),out=f.querySelector('output'),btn=f.querySelector('button')
- if(admin&&(next.value!==confirm.value||next.value.trim().length<12||next.value===pw.value)){out.textContent='현재 비밀번호와 다른 12자 이상의 새 비밀번호를 두 번 입력해 주세요.';return}
+ const key=f.querySelector('input').value,btn=f.querySelector('button'),out=f.querySelector('output')
  btn.disabled=true;out.textContent='확인 중…'
  try{
- const res=await fetch('./guide.enc',{cache:'no-store'})
- if(!res.ok)throw Error()
- const html=await unseal(await res.text(),pw.value)
+ const d=await request().catch(async err=>{if(admin||state!==initial)throw err;const res=await fetch("./guide.enc",{cache:"no-store"});if(!res.ok)throw err;return {...initial,guide:await res.text()}})
+ const list=decodeGuides(await unseal(d.guide,key))
  if(!f.isConnected)return
- if(admin){
- const enc=await seal(html,next.value)
- if((await unseal(enc,next.value))!==html)throw Error()
- f.reset()
- if(location.hash==='#guide')render()
- out.innerHTML='<button type="button">암호화된 내용 복사</button><a href="https://github.com/kishyu-daldal/jelly/edit/main/guide.enc" target="_blank" rel="noopener">GitHub 편집기 열기 ↗</a><p>복사한 내용으로 파일 전체를 교체하고 Commit changes를 눌러 주세요. 배포 후 새 비밀번호가 적용돼요.</p>'
- out.querySelector('button').onclick=async ev=>{try{await navigator.clipboard.writeText(enc);ev.target.textContent='복사 완료'}catch{const field=document.createElement('textarea');field.value=enc;out.append(field);field.select()}}
- }else{
- f.reset();$('main').innerHTML=html;const lock=document.createElement('button');lock.textContent='다시 잠그기';lock.className='tag';lock.onclick=render;$('main section').className='line';$('main section').append(lock)}
- }catch(err){out.textContent=err.name==='OperationError'?'비밀번호가 맞지 않아요.':'공략을 열 수 없어요. 연결 상태를 확인해 주세요.'}finally{btn.disabled=false}
- }}
-$('.gear').onclick=()=>{
- popup('<h2>공략 비밀번호 변경</h2><p>저장소 관리자 전용이에요. 새 비밀번호로 공략을 암호화한 뒤 GitHub에서 변경을 확정해 주세요. 이전 버전은 기존 비밀번호로 열 수 있어요.</p>'+form(true))
- const f=$('dialog form')
- f.insertAdjacentHTML('afterbegin','<input type="password" required aria-label="현재 비밀번호" placeholder="현재 비밀번호" autocomplete="current-password">')
- f.querySelectorAll('input')[1].placeholder='새 비밀번호 (12자 이상)'
- f.querySelector('button').textContent='새 비밀번호로 암호화'
- bind(f,true)
+ apply(d);reader=key;guides=list;render()
+ }catch(e){out.textContent=e.name==='OperationError'?'공략 비밀번호가 맞지 않아요.':'공략을 불러오지 못했어요. 다시 시도해 주세요.'}
+ finally{btn.disabled=false}
+ }
 }
-$('dialog').onclose=()=>{$('dialog div').innerHTML=''}
-function render(){
-const h=location.hash||'#members'
+function modal(title,fields,submit,fn){
+ popup('<h2>'+title+'</h2><form class="manage">'+fields+'<button>'+submit+'</button><output role="status"></output></form>')
+ const f=dialog.querySelector('form')
+ f.onsubmit=async e=>{
+ e.preventDefault()
+ if(busy)return
+ busy=true;const btn=f.querySelector('button'),o=f.querySelector('output')
+ btn.disabled=true;o.textContent='확인 중…';dialog.lastElementChild.disabled=true
+ try{await fn(Object.fromEntries(new FormData(f)));dialog.close()}
+ catch(err){o.textContent=err.name==='OperationError'?'공략 비밀번호가 맞지 않아요.':err instanceof TypeError?'연결에 실패했어요. 저장 상태를 확인해 주세요.':err.message}
+ finally{busy=false;btn.disabled=false;dialog.lastElementChild.disabled=false}
+ }
+}
+dialog.oncancel=e=>{if(busy)e.preventDefault()}
+dialog.onclose=()=>{dialog.firstElementChild.innerHTML=''}
+function field(label,name,v='',type='text',max=120){return `<label>${label}<input name="${name}" type="${type}" maxlength="${max}" value="${esc(v)}" autocomplete="off" ${name==='summary'?'':'required'}></label>`}
+function manage(){
+ if(!admin)return modal('관리자 로그인','<p>길드원, 공지, 공략을 추가하고 수정할 수 있어요.</p>'+field('관리자 비밀번호','pw','','password'),'로그인',async x=>{
+ const d=await request({password:x.pw,field:'login'})
+ apply(d);admin=x.pw;render(false);show('관리자 모드가 켜졌어요.')
+ })
+ popup('<h2>길드 관리</h2><div class="shortcuts">'+tool('길드원 관리',"go(0)")+tool('공지 관리',"go(1)")+tool('공략 관리',"go(2)")+tool('공략 비밀번호 변경','changeKey()')+tool('관리자 로그아웃','logout()')+'</div>')
+}
+function go(i){dialog.close();location.hash=['members','notice','guide'][i];render();if(!i)document.querySelector('.roster').previousElementSibling.scrollIntoView()}
+function logout(){admin='';reader='';guides=null;dialog.close();render(false);show('관리자 로그아웃 완료')}
+async function save(field,value){
+ const d=await request({password:admin,rev:state.rev,field,value})
+ apply(d)
+}
+function edit(k,i){
+ if(!admin)return
+ const list=k==='guides'?guides:state[k],p=list[i],add=i===-1
+ const name={people:'길드원',posts:'공지',guides:'공략'}[k]
+ let html=''
+ if(k==='people')html=field('닉네임','nick',p?.[0],'text',50)+field('레벨','level',p?.[1],'number').replace('type="number"','type="number" min="1" max="9999"')+'<label>직책<select name="rank">'+roles.map((r,j)=>'<option value="'+j+'" '+(j===(p?.[2]??2)?'selected':'')+'>'+r+'</option>').join('')+'</select></label>'
+ else html=field('제목','title',p?.title)+field('작성일','date',p?.date||today(),'date')+'<label>내용<textarea name="body" rows="9" required maxlength="20000">'+esc(p?.body)+'</textarea></label>'+(k==='posts'?'<label><input type="checkbox" name="pin" '+(p?.pin?'checked':'')+'> 메인 공지로 고정</label>'+field('첫 화면 요약 (선택)','summary',p?.summary,'text',140):'<small>표는 | 기호로 칸을 나눠 주세요. 굵은 글씨는 **로 감싸 주세요.</small>')
+ modal(name+(add?' 추가':' 수정'),html,'저장',async x=>{
+ const next=list.slice()
+ let val
+ if(k==='people'){
+ if(!x.nick.trim()||next.some(([n],j)=>j!==i&&n.toLowerCase()===x.nick.trim().toLowerCase()))throw Error('닉네임을 확인해 주세요. 중복은 허용되지 않아요.')
+ val=[x.nick.trim(),Number(x.level),Number(x.rank)]
+ }else{
+ if(!x.title.trim()||!x.body.trim())throw Error('제목과 내용을 입력해 주세요.')
+ val={title:x.title.trim(),body:x.body.trim(),date:x.date}
+ if(k==='posts'){val.pin=!!x.pin;val.summary=x.summary.trim();if(val.pin)next.forEach((q,j)=>next[j]={...q,pin:false})}
+ }
+ if(add&&k!=='people')next.unshift(val);else next[add?next.length:i]=val
+ if(k==='people')next.sort((a,b)=>a[2]-b[2])
+ if(k==='posts')next.sort((a,b)=>Number(b.pin)-Number(a.pin)||b.date.localeCompare(a.date))
+ if(k==='guides'){const key=reader;await save('guide',await seal(JSON.stringify(next),key));reader=key;guides=next}
+ else await save(k,next)
+ render(false);show(name+' 저장 완료')
+ if(k==='people')document.querySelectorAll('.member')[next.indexOf(val)]?.scrollIntoView({block:'center'})
+ else{const row=document.querySelectorAll('main details')[next.indexOf(val)];if(row){row.open=true;row.scrollIntoView({block:'start'})}}
+ })
+}
+function changeKey(){
+ modal('공략 비밀번호 변경',field('현재 공략 비밀번호','old','','password')+field('새 공략 비밀번호 (12자 이상)','key','','password')+field('새 비밀번호 확인','again','','password')+'<small>이전 배포본은 당시 비밀번호로 열 수 있어요.</small>','변경 사항 저장',async x=>{
+ if(x.key!==x.again||x.key.trim().length<12||x.old===x.key||x.key===admin)throw Error('새 비밀번호를 확인해 주세요.')
+ const raw=await unseal(state.guide,x.old);decodeGuides(raw)
+ await save('guide',await seal(raw,x.key));render(false);show('새 공략 비밀번호를 저장했어요.')
+ })
+}
+$('.gear').onclick=manage
+
+function render(scroll=true){
+$("#status").hidden=!admin;
+const h=location.hash||'#members';if(h!=='#guide'){reader='';guides=null}
 $('nav').innerHTML=menu.map(([n,url,i])=>`<a href="${url}" ${url.startsWith('https')?'target="_blank" rel="noopener noreferrer" aria-label="'+n+' (새 창)"':url===h?'class="on" aria-current="page"':''}>${icon(i)}${n}</a>`).join('')
-$('main').innerHTML=h==='#guide'?`<section class="lock box">${icon(10)}<h2>길드 전용 공략</h2><p>운영진에게 받은 비밀번호를 입력해 주세요.</p>${form(false)}</section>`:h==='#notice'?notice():h==='#ideas'?`<div class="empty box"><div class="mascot"></div><h2>건의사항 준비 중</h2><p>길드 운영에 대한 의견을 남기는 공간이에요.</p><a href="#members">첫 화면으로</a></div>`:home()
-if(h==='#guide')bind($('main form'),false)
-window.scrollTo(0,0)}
-onhashchange=render
-onpagehide=()=>{if(location.hash==='#guide')render()}
+$('main').innerHTML=h==='#guide'?guideView():h==='#notice'?notice():h==='#ideas'?`<div class="empty box"><div class="mascot"></div><h2>건의사항 준비 중</h2><p>길드 운영에 대한 의견을 남기는 공간이에요.</p><a href="#members">첫 화면으로</a></div>`:home()
+if(h==='#guide'&&!guides)bindGuide($('main form'))
+if(scroll)window.scrollTo(0,0)}
+onhashchange=()=>{render();refresh()}
+onpagehide=()=>{admin='';guides=null;reader='';dialog.close();render(false)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()})
 render()
+refresh()
 </script></html>
