@@ -177,10 +177,13 @@ dialog.oncancel=e=>{if(busy)e.preventDefault()}
 dialog.onclose=()=>{dialog.firstElementChild.innerHTML=''}
 function field(label,name,v='',type='text',max=120){return `<label>${label}<input name="${name}" type="${type}" maxlength="${max}" value="${esc(v)}" autocomplete="off" ${name==='summary'?'':'required'}></label>`}
 function manage(){
- if(!admin)return modal('관리자 로그인','<p>길드원, 공지, 공략을 추가하고 수정할 수 있어요.</p>'+field('관리자 비밀번호','pw','','password'),'로그인',async x=>{
+ if(!admin){modal('관리자 로그인','<p>길드원, 공지, 공략을 추가하고 수정할 수 있어요.</p><small id="connection">저장소 연결 확인 중…</small>'+field('관리자 비밀번호','pw','','password'),'로그인',async x=>{
  const d=await request({password:x.pw,field:'login'})
  apply(d);admin=x.pw;render(false);show('관리자 모드가 켜졌어요.')
  })
+ const label=$('#connection')
+ request().then(d=>{label.textContent='저장소 연결됨 · 길드원 '+d.people.length+'명 · 공지 '+d.posts.length+'건'}).catch(()=>{label.textContent='저장소에 연결하지 못했어요. 다시 열어 주세요.'})
+ return}
  popup('<h2>길드 관리</h2><div class="shortcuts">'+tool('길드원 관리',"go(0)")+tool('공지 관리',"go(1)")+tool('공략 관리',"go(2)")+tool('공략 비밀번호 변경','changeKey()')+tool('관리자 로그아웃','logout()')+'</div>')
 }
 function go(i){dialog.close();location.hash=['members','notice','guide'][i];render();if(!i)document.querySelector('.roster').previousElementSibling.scrollIntoView()}
