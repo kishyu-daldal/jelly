@@ -17,9 +17,9 @@ output{display:block;color:#a2375a;font-size:14px}dialog form button{margin:6px 
 body:before,body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
 body:before{background:linear-gradient(#130f55aa,#412383a8),url(./lake.webp) center 46%/cover;filter:blur(46px);transform:scale(1.18)}
 body:after{z-index:-1;background:radial-gradient(ellipse at 12% 80%,#9a9fff59,transparent 42%),radial-gradient(ellipse at 86% 24%,#f295e946,transparent 37%),radial-gradient(1px 1px at 18px 33px,#fff,transparent) 0 0/99px 113px,radial-gradient(1.5px 1.5px at 66px 61px,#ffdaffcc,transparent) 0 0/183px 147px,radial-gradient(1px 1px at 9px 9px,#d2ebff,transparent) 0 0/60px 79px}
-header,main:has(.home){width:min(1110px,92%)}header{height:86px;color:white}header small,.home section small{color:#f0e6ff}header b{font-size:22px}header button:first-child,.mascot{background:url(./lake.webp) 16% 62%/340% auto;width:47px;height:47px;border:2px solid #f7e4ff;border-radius:50%;box-shadow:0 0 17px #d689ff99}
+header,main:has(.home){width:min(600px,92%)}header{height:86px;color:white}header small,.home section small{color:#f0e6ff}header b{font-size:22px}header button:first-child,.mascot{background:url(./lake.webp) 16% 62%/340% auto;width:47px;height:47px;border:2px solid #f7e4ff;border-radius:50%;box-shadow:0 0 17px #d689ff99}
 .gear{background:#ffffff21;color:white;border:1px solid #ffffff63}
-.home{display:grid;grid-template-columns:1.08fr 1fr;gap:28px;align-items:start}
+.home{display:flex;flex-direction:column;gap:16px}
 .cover{position:relative;display:block;width:100%;aspect-ratio:1/1.015;overflow:hidden;border:1px solid #ffe9ffbd;border-radius:29px;background:#393482;box-shadow:0 15px 35px #130e542e,0 0 35px #cfbcff3b}
 .cover img{width:100%;height:auto;display:block;position:absolute;top:0;left:0}
 .cover span{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:11px;height:16%;background:linear-gradient(120deg,#f7daffeF,#e4deffed,#ffe2faef);font-size:18px;color:#582470;font-weight:bold;border-top:1px solid white;backdrop-filter:blur(14px)}
@@ -35,7 +35,7 @@ nav a{color:#614b82}nav .on,.empty a,dialog button,form button{background:linear
 dialog:has(.poster){padding:0;max-height:92dvh;width:min(94vw,60dvh);overflow:auto;background:#342567;border-radius:20px}
 .poster{display:block;width:100%}dialog:has(.poster)>button{position:absolute;right:10px;top:10px;margin:0;background:#241957d9;border:1px solid #fffd;padding:7px 14px}dialog::backdrop{background:#0e0b3ac9;backdrop-filter:blur(6px)}
 .mascot{margin:0 auto 15px;width:82px;height:82px}
-@media(max-width:920px){.home{gap:16px;grid-template-columns:1fr 1.15fr}.hero{padding:13px}.hero .read{font-size:12px;padding:7px 8px}.hero h1{font-size:17px}.hero p{font-size:13px}}
+@media(max-width:920px){.hero{padding:13px}.hero .read{font-size:12px;padding:7px 8px}.hero h1{font-size:17px}.hero p{font-size:13px}}
 @media(max-width:760px){.home{display:block}header,main:has(.home){width:min(540px,92%)}header{height:73px}.cover{aspect-ratio:1.21;margin-bottom:14px;border-radius:22px}.cover span{height:15%;font-size:15px}.hero{padding:14px 16px}.chat{padding:12px}.member{padding:12px 16px}header b{font-size:19px}header button:first-child{width:42px;height:42px}.dock{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}}
 @media(max-width:390px){.hero .read{grid-row:1/2}.hero h1{grid-column:1/-1}.hero p{font-size:12px}.hero .read svg{width:14px}.chat strong{font-size:14px}}
 </style>
